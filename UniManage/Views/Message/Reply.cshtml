@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Reply to Message";
+    var originalMessage = ViewBag.OriginalMessage;
+}
+
+<div class="container mt-4">
+    <h1>↩️ Reply to Message</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Original Message -->
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <h5>Original Message</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>From:</strong> @originalMessage.Sender.FirstName @originalMessage.Sender.LastName</p>
+                    <p><strong>Subject:</strong> @originalMessage.Subject</p>
+                    <p><strong>Date:</strong> @originalMessage.SentDate.ToString("MMM dd, yyyy hh:mm tt")</p>
+                    <hr />
+                    <div class="bg-light p-3 rounded">
+                        @originalMessage.Body
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reply Form -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5>Your Reply</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" name="receiverId" value="@ViewBag.ReceiverId" />
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Subject:</label>
+                            <input type="text" name="subject" class="form-control" value="@ViewBag.Subject" required />
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Your Message:</label>
+                            <textarea name="body" class="form-control" rows="8" required placeholder="Type your reply here..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary"> Send Reply</button>
+                            <a asp-action="Inbox" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

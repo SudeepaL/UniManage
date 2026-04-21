@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Lecturer Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h1> Lecturer Dashboard</h1>
+            <p class="lead">Welcome back, @ViewBag.UserName</p>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- My Courses Card -->
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">My Courses</div>
+                <div class="card-body">
+                    <h5 class="card-title">0 Courses</h5>
+                    <p class="card-text">Manage your teaching courses</p>
+                    <a href="#" class="btn btn-light">Manage Courses</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignments Card -->
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">Assignments</div>
+                <div class="card-body">
+                    <h5 class="card-title">0 To Grade</h5>
+                    <p class="card-text">Create and grade student assignments</p>
+                    <a href="#" class="btn btn-light">Manage Assignments</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Students Card -->
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Students</div>
+                <div class="card-body">
+                    <h5 class="card-title">0 Total</h5>
+                    <p class="card-text">View enrolled students</p>
+                    <a href="#" class="btn btn-light">View Students</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Submissions</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">No recent submissions.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Performance Overview</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">No data available yet.</p>
+                    <a asp-controller="Message" asp-action="Inbox" class="btn btn-light">View Messages</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+

@@ -1,0 +1,129 @@
+﻿@model UniManage.Models.Assignment
+
+@{
+    ViewData["Title"] = "Assignment Submissions";
+}
+
+<div class="container mt-4">
+    <h1>📥 Submissions for: @Model.Title</h1>
+    <p class="lead">Course: @Model.Course.CourseName | Due: @Model.DueDate.ToString("MMMM dd, yyyy")</p>
+    <hr />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Submissions.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Submitted On</th>
+                        <th>Status</th>
+                        <th>File</th>
+                        <th>Marks</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var submission in Model.Submissions)
+                    {
+                        <tr>
+                            <td>@submission.Student.User.FirstName @submission.Student.User.LastName</td>
+                            <td>@submission.SubmissionDate.ToString("MMM dd, yyyy hh:mm tt")</td>
+                            <td>
+                                @if (submission.Status == "Graded")
+                                {
+                                    <span class="badge bg-success">✅ Graded</span>
+                                }
+                                else if (submission.Status == "Late")
+                                {
+                                    <span class="badge bg-warning">⏰ Late</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info">📝 Submitted</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(submission.FilePath))
+                                {
+                                    <a href="@submission.FilePath" target="_blank" class="btn btn-sm btn-outline-primary">📄 Download</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No file</span>
+                                }
+                            </td>
+                            <td>
+                                @if (submission.MarksObtained.HasValue)
+                                {
+                                    <strong>@submission.MarksObtained / @Model.MaxMarks</strong>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not graded</span>
+                                }
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#gradeModal@(submission.SubmissionId)">
+                                    Grade
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Grade Modal -->
+                        <div class="modal fade" id="gradeModal@(submission.SubmissionId)" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Grade Assignment</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <form asp-action="Grade" method="post">
+                                        <div class="modal-body">
+                                            <input type="hidden" name="submissionId" value="@submission.SubmissionId" />
+
+                                            <div class="mb-3">
+                                                <label>Student: @submission.Student.User.FirstName @submission.Student.User.LastName</label>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label>Marks Obtained (out of @Model.MaxMarks)</label>
+                                                <input type="number" name="marksObtained" class="form-control"
+                                                       value="@submission.MarksObtained" max="@Model.MaxMarks" required />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label>Feedback</label>
+                                                <textarea name="feedback" class="form-control" rows="4">@submission.Feedback</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            <button type="submit" class="btn btn-primary">Save Grade</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No submissions yet for this assignment.
+        </div>
+    }
+
+    <a asp-action="Manage" class="btn btn-secondary mt-3">← Back to Assignments</a>
+</div>

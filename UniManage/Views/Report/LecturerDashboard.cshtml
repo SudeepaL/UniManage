@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = "Lecturer Dashboard";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-speedometer2 me-2 text-primary"></i>Lecturer Dashboard</h2>
+        <p>Welcome back, @ViewBag.LecturerName! Here's your teaching overview.</p>
+    </div>
+    <div class="text-muted small">@DateTime.Now.ToString("dddd, dd MMMM yyyy")</div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">My Courses</div>
+                    <div class="fs-3 fw-bold">@ViewBag.TotalCourses</div>
+                </div>
+                <div class="stat-icon" style="background:#e0e7ff;color:#4f46e5;">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Total Students</div>
+                    <div class="fs-3 fw-bold">@ViewBag.TotalStudents</div>
+                </div>
+                <div class="stat-icon" style="background:#dcfce7;color:#16a34a;">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Assignments</div>
+                    <div class="fs-3 fw-bold">@ViewBag.TotalAssignments</div>
+                </div>
+                <div class="stat-icon" style="background:#fef9c3;color:#ca8a04;">
+                    <i class="bi bi-clipboard-check-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Pending Grading</div>
+                    <div class="fs-3 fw-bold text-danger">@ViewBag.PendingGrading</div>
+                </div>
+                <div class="stat-icon" style="background:#fee2e2;color:#dc2626;">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Quick Actions -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-lightning me-2"></i>Quick Actions</div>
+            <div class="card-body d-grid gap-2">
+                <a asp-controller="Assignment" asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-clipboard-plus me-2"></i>Create Assignment
+                </a>
+                <a asp-controller="Assignment" asp-action="Manage" class="btn btn-outline-primary">
+                    <i class="bi bi-clipboard-check me-2"></i>Manage Assignments
+                </a>
+                <a asp-controller="Course" asp-action="MyCourses" class="btn btn-outline-secondary">
+                    <i class="bi bi-journal-bookmark me-2"></i>My Courses
+                </a>
+                <a asp-controller="Message" asp-action="Compose" class="btn btn-outline-secondary">
+                    <i class="bi bi-envelope-plus me-2"></i>Message Students
+                </a>
+                <a asp-controller="Timetable" asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-calendar-week me-2"></i>View Timetable
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Courses -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-journal-bookmark me-2"></i>My Courses</div>
+            <div class="card-body p-0">
+                @if (ViewBag.Courses != null && ((IEnumerable<UniManage.Models.Course>)ViewBag.Courses).Any())
+                {
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Students</th>
+                                <th>Assignments</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var course in (IEnumerable<UniManage.Models.Course>)ViewBag.Courses)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@course.CourseCode</div>
+                                        <div class="text-muted small">@course.CourseName</div>
+                                    </td>
+                                    <td><span class="badge" style="background:#e0e7ff;color:#4f46e5;">@course.Enrollments.Count</span></td>
+                                    <td><span class="badge" style="background:#fef9c3;color:#ca8a04;">@course.Assignments.Count</span></td>
+                                    <td>
+                                        <a asp-controller="Course" asp-action="Details" asp-route-id="@course.CourseId"
+                                           class="btn btn-sm btn-outline-primary">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-journal-x display-6 mb-2"></i>
+                        <p>No courses assigned yet.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

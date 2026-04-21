@@ -1,0 +1,71 @@
+﻿@model IEnumerable<UniManage.Models.Assignment>
+
+@{
+    ViewData["Title"] = "Manage Assignments";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Manage Assignments</h1>
+        <a asp-action="Create" class="btn btn-primary"> Create New Assignment</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Course</th>
+                        <th>Due Date</th>
+                        <th>Max Marks</th>
+                        <th>Submissions</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var assignment in Model)
+                        {
+                            var isOverdue = assignment.DueDate < DateTime.Now;
+                            <tr>
+                                <td>@assignment.Title</td>
+                                <td>@assignment.Course.CourseCode</td>
+                                <td>
+                                    @assignment.DueDate.ToString("MMM dd, yyyy")
+                                    @if (isOverdue)
+                                    {
+                                        <span class="badge bg-danger">Overdue</span>
+                                    }
+                                </td>
+                                <td>@assignment.MaxMarks</td>
+                                <td>
+                                    <span class="badge bg-info">@assignment.Submissions.Count submissions</span>
+                                </td>
+                                <td>
+                                    <a asp-action="Submissions" asp-route-id="@assignment.AssignmentId" class="btn btn-sm btn-primary">View Submissions</a>
+                                    <a asp-action="Details" asp-route-id="@assignment.AssignmentId" class="btn btn-sm btn-info">Details</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No assignments created yet.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<UniManage.Models.Message>
+
+@{
+    ViewData["Title"] = "Inbox";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Inbox (@ViewBag.UnreadCount unread)</h1>
+        <a asp-action="Compose" class="btn btn-primary">✉️ Compose New Message</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="btn-group mb-3" role="group">
+        <a asp-action="Inbox" class="btn btn-primary"> Inbox</a>
+        <a asp-action="Sent" class="btn btn-outline-primary"> Sent</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="list-group">
+                    @foreach (var message in Model)
+                    {
+                        <a asp-action="View" asp-route-id="@message.MessageId"
+                           class="list-group-item list-group-item-action @(!message.IsRead ? "fw-bold" : "")">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">
+                                    @if (!message.IsRead)
+                                    {
+                                        <span class="badge bg-primary">New</span>
+                                    }
+                                    @message.Subject
+                                </h5>
+                                <small>@message.SentDate.ToString("MMM dd, yyyy hh:mm tt")</small>
+                            </div>
+                            <p class="mb-1">From: <strong>@message.Sender.FirstName @message.Sender.LastName</strong></p>
+                            <small class="text-muted">@(message.Body.Length > 100 ? message.Body.Substring(0, 100) + "..." : message.Body)</small>
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <h4> No Messages</h4>
+                    <p>Your inbox is empty.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

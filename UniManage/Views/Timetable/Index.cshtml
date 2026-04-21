@@ -1,0 +1,83 @@
+﻿@model IEnumerable<UniManage.Models.TimetableEntry>
+@{
+    ViewData["Title"] = "My Timetable";
+    var days = (string[])ViewBag.Days;
+    var entriesByDay = (Dictionary<string, List<UniManage.Models.TimetableEntry>>)ViewBag.EntriesByDay;
+    var colors = new[] { "#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899" };
+    var courseColorMap = new Dictionary<int, string>();
+    int colorIdx = 0;
+    foreach (var entry in Model)
+    {
+        if (!courseColorMap.ContainsKey(entry.CourseId))
+            courseColorMap[entry.CourseId] = colors[colorIdx++ % colors.Length];
+    }
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-calendar-week me-2 text-primary"></i>My Timetable</h2>
+        <p>Your weekly class schedule at a glance.</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Manage" class="btn btn-primary"><i class="bi bi-gear me-2"></i>Manage Timetable</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card text-center p-5">
+        <i class="bi bi-calendar-x display-4 text-muted mb-3"></i>
+        <h5 class="text-muted">No timetable entries yet</h5>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary mt-3">Add Timetable Entry</a>
+        }
+        else
+        {
+            <p class="text-muted">Check back once your admin has set up the schedule.</p>
+        }
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var day in days)
+        {
+            var dayEntries = entriesByDay[day];
+            <div class="col-md-4 col-lg-2">
+                <div class="card h-100">
+                    <div class="card-header text-center fw-bold" style="background:#4f46e5;color:white;border-radius:12px 12px 0 0;">
+                        @day
+                    </div>
+                    <div class="card-body p-2">
+                        @if (!dayEntries.Any())
+                        {
+                            <div class="text-center text-muted py-3" style="font-size:0.8rem;">No classes</div>
+                        }
+                        else
+                        {
+                            @foreach (var entry in dayEntries)
+                            {
+                                var color = courseColorMap.ContainsKey(entry.CourseId) ? courseColorMap[entry.CourseId] : "#4f46e5";
+                                <div class="mb-2 p-2 rounded" style="background:@(color)15;border-left:3px solid @color;">
+                                    <div class="fw-semibold" style="font-size:0.8rem;color:@color;">@entry.Course?.CourseName</div>
+                                    <div class="text-muted" style="font-size:0.75rem;">
+                                        <i class="bi bi-clock me-1"></i>@entry.StartTime.ToString(@"hh\:mm") - @entry.EndTime.ToString(@"hh\:mm")
+                                    </div>
+                                    <div class="text-muted" style="font-size:0.75rem;">
+                                        <i class="bi bi-geo-alt me-1"></i>@entry.Room
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(entry.Notes))
+                                    {
+                                        <div class="text-muted mt-1" style="font-size:0.7rem;">@entry.Notes</div>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

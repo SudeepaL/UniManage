@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Browse Courses";
+}
+
+<div class="container mt-4">
+    <h1>📚 Browse Available Courses</h1>
+    <hr />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        @if (ViewBag.Courses != null && ViewBag.Courses.Count > 0)
+        {
+            @foreach (var item in ViewBag.Courses)
+            {
+                var course = item.Course;
+                var enrolledCount = item.EnrolledCount;
+                var isEnrolled = item.IsEnrolled;
+                var isFull = enrolledCount >= course.MaxStudents;
+
+                <div class="col-md-6 mb-4">
+                    <div class="card @(isEnrolled ? "border-success" : "")">
+                        <div class="card-header @(isEnrolled ? "bg-success text-white" : "bg-primary text-white")">
+                            <h5>@course.CourseCode - @course.CourseName</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Lecturer:</strong> @course.Lecturer?.User?.FirstName @course.Lecturer?.User?.LastName</p>
+                            <p><strong>Credits:</strong> @course.Credits</p>
+                            <p><strong>Description:</strong> @(course.Description ?? "No description available")</p>
+                            <p><strong>Enrollment:</strong> @enrolledCount / @course.MaxStudents students</p>
+
+                            @if (isEnrolled)
+                            {
+                                <span class="badge bg-success">Enrolled</span>
+                            }
+                            else if (isFull)
+                            {
+                                <span class="badge bg-danger">Course Full</span>
+                            }
+                            else
+                            {
+                                <form asp-action="Enroll" asp-route-id="@course.CourseId" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-primary">Enroll Now</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No courses available at the moment.
+                </div>
+            </div>
+        }
+    </div>
+</div>

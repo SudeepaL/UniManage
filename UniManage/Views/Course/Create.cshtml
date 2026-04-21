@@ -1,0 +1,63 @@
+﻿@model UniManage.ViewModels.CreateCourseViewModel
+
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<div class="container mt-4">
+    <h1>➕ Create New Course</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+                <div class="form-group mb-3">
+                    <label asp-for="CourseCode"></label>
+                    <input asp-for="CourseCode" class="form-control" />
+                    <span asp-validation-for="CourseCode" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="CourseName"></label>
+                    <input asp-for="CourseName" class="form-control" />
+                    <span asp-validation-for="CourseName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Description"></label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Credits"></label>
+                    <input asp-for="Credits" type="number" class="form-control" />
+                    <span asp-validation-for="Credits" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="MaxStudents"></label>
+                    <input asp-for="MaxStudents" type="number" class="form-control" />
+                    <span asp-validation-for="MaxStudents" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="LecturerId"></label>
+                    <select asp-for="LecturerId" class="form-control">
+                        <option value="">-- Select Lecturer --</option>
+                        @foreach (var lecturer in ViewBag.Lecturers)
+                        {
+                            <option value="@lecturer.LecturerId">@lecturer.User.FirstName @lecturer.User.LastName</option>
+                        }
+                    </select>
+                    <span asp-validation-for="LecturerId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Create Course</button>
+                    <a asp-action="Manage" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

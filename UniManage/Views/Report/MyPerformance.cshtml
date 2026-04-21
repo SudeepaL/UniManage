@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "My Performance";
+}
+
+<div class="container mt-4">
+    <h1>📊 My Academic Performance</h1>
+    <p class="lead">Track your progress and grades</p>
+    <hr />
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h3>@ViewBag.TotalEnrollments</h3>
+                    <p class="mb-0">Total Enrollments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h3>@ViewBag.ActiveEnrollments</h3>
+                    <p class="mb-0">Active Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h3>@ViewBag.GradedSubmissions</h3>
+                    <p class="mb-0">Graded Assignments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h3>@ViewBag.AverageGrade.ToString("F1")%</h3>
+                    <p class="mb-0">Average Grade</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course-wise Performance -->
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5>📚 Performance by Course</h5>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.CoursePerformance.Count > 0)
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Assignments Submitted</th>
+                            <th>Average Grade</th>
+                            <th>Progress</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var perf in ViewBag.CoursePerformance)
+                        {
+                            var completionRate = perf.TotalAssignments > 0
+                            ? (double)perf.AssignmentsSubmitted / perf.TotalAssignments * 100
+                            : 0;
+                            <tr>
+                                <td>@perf.Course.CourseName</td>
+                                <td>
+                                    @if (perf.Enrollment.Status == "Active")
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@perf.Enrollment.Status</span>
+                                    }
+                                </td>
+                                <td>@perf.AssignmentsSubmitted / @perf.TotalAssignments</td>
+                                <td>
+                                    @if (perf.AverageGrade > 0)
+                                    {
+                                        <span class="badge bg-info">@perf.AverageGrade.ToString("F1")%</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">N/A</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar @(completionRate >= 80 ? "bg-success" : completionRate >= 50 ? "bg-warning" : "bg-danger")"
+                                             style="width: @completionRate%">
+                                            @completionRate.ToString("F0")%
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">No enrollment data available yet.</p>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<UniManage.Models.Course>
+
+@{
+    ViewData["Title"] = "Course Popularity Report";
+}
+
+<div class="container mt-4">
+    <h1>📊 Course Popularity Report</h1>
+    <p class="lead">Courses ranked by enrollment numbers</p>
+    <hr />
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Lecturer</th>
+                        <th>Max Capacity</th>
+                        <th>Current Enrollments</th>
+                        <th>Fill Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        int rank = 1;
+                        @foreach (var course in Model)
+                        {
+                            var fillRate = course.MaxStudents > 0
+                            ? (double)course.Enrollments.Count / course.MaxStudents * 100
+                            : 0;
+                            <tr>
+                                <td><strong>#@rank</strong></td>
+                                <td>@course.CourseCode</td>
+                                <td>@course.CourseName</td>
+                                <td>@course.Lecturer?.User?.FirstName @course.Lecturer?.User?.LastName</td>
+                                <td>@course.MaxStudents</td>
+                                <td><span class="badge bg-primary">@course.Enrollments.Count</span></td>
+                                <td>
+                                    <div class="progress" style="height: 25px;">
+                                        <div class="progress-bar @(fillRate >= 80 ? "bg-success" : fillRate >= 50 ? "bg-warning" : "bg-info")"
+                                             style="width: @fillRate%">
+                                            @fillRate.ToString("F1")%
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            rank++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No courses available.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a asp-action="AdminDashboard" class="btn btn-secondary mt-3">← Back to Dashboard</a>
+</div>

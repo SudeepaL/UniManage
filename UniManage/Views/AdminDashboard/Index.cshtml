@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h1>Administrator Dashboard</h1>
+            <p class="lead">Welcome back, @ViewBag.UserName</p>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Users Card -->
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Users</div>
+                <div class="card-body">
+                    <h5 class="card-title">Manage</h5>
+                    <p class="card-text">Students, Lecturers, Admins</p>
+                    <a href="#" class="btn btn-light">Manage Users</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses Card -->
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Courses</div>
+                <div class="card-body">
+                    <h5 class="card-title">0 Total</h5>
+                    <p class="card-text">Create and manage courses</p>
+                    <a href="#" class="btn btn-light">Manage Courses</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrollments Card -->
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">Enrollments</div>
+                <div class="card-body">
+                    <h5 class="card-title">0 Active</h5>
+                    <p class="card-text">Monitor student enrollments</p>
+                    <a href="#" class="btn btn-light">View All</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Card -->
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Reports</div>
+                <div class="card-body">
+                    <h5 class="card-title">Analytics</h5>
+                    <p class="card-text">Generate system reports</p>
+                    <a asp-controller="Report" asp-action="AdminDashboard" class="btn btn-light">View Reports</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>System Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Total Students</span>
+                            <span class="badge bg-primary">0</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Total Lecturers</span>
+                            <span class="badge bg-info">0</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Total Courses</span>
+                            <span class="badge bg-warning">0</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Activity</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">No recent activity.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

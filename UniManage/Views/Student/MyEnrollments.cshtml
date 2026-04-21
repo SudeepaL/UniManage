@@ -1,0 +1,85 @@
+﻿@model IEnumerable<UniManage.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "My Enrolled Courses";
+}
+
+<div class="container mt-4">
+    <h1>My Enrolled Courses</h1>
+    <p class="lead">View all courses you are currently enrolled in</p>
+    <hr />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var enrollment in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card border-success">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">
+                                <i class="bi bi-book"></i> @enrollment.Course.CourseCode - @enrollment.Course.CourseName
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Lecturer:</strong> @enrollment.Course.Lecturer.User.FirstName @enrollment.Course.Lecturer.User.LastName</p>
+                            <p><strong> Credits:</strong> @enrollment.Course.Credits</p>
+                            <p><strong> Enrolled:</strong> @enrollment.EnrollmentDate.ToString("MMMM dd, yyyy")</p>
+                            <p>
+                                <strong>Status:</strong>
+                                @if (enrollment.Status == "Active")
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else if (enrollment.Status == "Completed")
+                                {
+                                    <span class="badge bg-primary"> Completed</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@enrollment.Status</span>
+                                }
+                            </p>
+
+                            @if (enrollment.FinalGrade.HasValue)
+                            {
+                                <p>
+                                    <strong> Final Grade:</strong>
+                                    <span class="badge bg-info">@enrollment.FinalGrade.Value%</span>
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="text-muted">Grade not assigned yet</p>
+                            }
+
+                            <hr />
+                            <p class="mb-0"><strong>Description:</strong></p>
+                            <p class="text-muted">@(enrollment.Course.Description ?? "No description available")</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#" class="btn btn-sm btn-primary">View Assignments</a>
+                            <a asp-controller="Course" asp-action="Details" asp-route-id="@enrollment.Course.CourseId" class="btn btn-sm btn-info">Course Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <h4>📭 No Enrollments Yet</h4>
+            <p>You are not enrolled in any courses yet.</p>
+            <a asp-controller="Course" asp-action="Browse" class="btn btn-primary">🔍 Browse Available Courses</a>
+        </div>
+    }
+</div>

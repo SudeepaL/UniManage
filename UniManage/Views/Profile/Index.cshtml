@@ -1,0 +1,133 @@
+﻿@model UniManage.Models.User
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-person-circle me-2 text-primary"></i>My Profile</h2>
+    <p>Manage your account information and settings.</p>
+</div>
+
+<div class="row g-4">
+    <!-- Profile Photo Card -->
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body py-4">
+                <div class="mb-3 position-relative d-inline-block">
+                    @if (!string.IsNullOrEmpty(Model.ProfilePhoto))
+                    {
+                        <img src="@Model.ProfilePhoto" alt="Profile"
+                             style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #e0e7ff;" />
+                    }
+                    else
+                    {
+                        <div style="width:110px;height:110px;border-radius:50%;background:#4f46e5;color:white;font-size:2.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto;border:4px solid #e0e7ff;">
+                            @Model.FirstName?.Substring(0, 1).ToUpper()
+                        </div>
+                    }
+                </div>
+                <h5 class="mb-0 fw-bold">@Model.FirstName @Model.LastName</h5>
+                <div class="text-muted small mb-3">@Model.Email</div>
+                <span class="badge" style="background:#e0e7ff;color:#4f46e5;">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <text>Administrator</text>
+                    }
+                    else if (User.IsInRole("Lecturer"))
+                    {
+
+                        <text>Lecturer</text>
+                    }
+                    else
+                    {
+
+                        <text>Student</text>
+                    }
+                </span>
+
+                <hr />
+
+                <!-- Upload Photo Form -->
+                <form asp-action="UploadPhoto" method="post" enctype="multipart/form-data">
+                    <label class="form-label small fw-semibold">Update Profile Photo</label>
+                    <input type="file" name="photo" class="form-control form-control-sm mb-2"
+                           accept="image/jpeg,image/png,image/gif,image/webp" />
+                    <div class="text-muted" style="font-size:0.75rem;">Max 2MB. JPG, PNG, GIF, WEBP</div>
+                    <button type="submit" class="btn btn-primary btn-sm mt-2 w-100">
+                        <i class="bi bi-upload me-1"></i>Upload Photo
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Account Info -->
+        <div class="card mt-3">
+            <div class="card-header">Account Info</div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted small">Member Since</span>
+                    <span class="small fw-semibold">@Model.CreatedAt.ToString("MMM yyyy")</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted small">Username</span>
+                    <span class="small fw-semibold">@Model.UserName</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Info + Change Password -->
+    <div class="col-md-8">
+        <!-- Update Info -->
+        <div class="card mb-4">
+            <div class="card-header"><i class="bi bi-pencil me-2"></i>Personal Information</div>
+            <div class="card-body">
+                <form asp-action="UpdateInfo" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text" name="firstName" class="form-control" value="@Model.FirstName" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" name="lastName" class="form-control" value="@Model.LastName" required />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" value="@Model.Email" disabled />
+                        <div class="form-text">Email cannot be changed.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-2"></i>Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card">
+            <div class="card-header"><i class="bi bi-shield-lock me-2"></i>Change Password</div>
+            <div class="card-body">
+                <form asp-action="ChangePassword" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" name="currentPassword" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">New Password</label>
+                        <input type="password" name="newPassword" class="form-control" required />
+                        <div class="form-text">Min 6 characters, with uppercase and digit.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" name="confirmPassword" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary">
+                        <i class="bi bi-key me-2"></i>Change Password
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

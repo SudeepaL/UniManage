@@ -1,0 +1,54 @@
+﻿@* ===== Manage.cshtml ===== *@
+@model IEnumerable<UniManage.Models.TimetableEntry>
+@{
+    ViewData["Title"] = "Manage Timetable";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-calendar-week me-2 text-primary"></i>Manage Timetable</h2>
+        <p>Add and manage class schedules for all courses.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>Add Entry</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Room</th>
+                    <th>Lecturer</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">No timetable entries yet.</td></tr>
+                }
+                @foreach (var entry in Model)
+                {
+                    <tr>
+                        <td><span class="fw-semibold">@entry.Course?.CourseCode</span> - @entry.Course?.CourseName</td>
+                        <td>@entry.DayOfWeek</td>
+                        <td>@entry.StartTime.ToString(@"hh\:mm") – @entry.EndTime.ToString(@"hh\:mm")</td>
+                        <td>@entry.Room</td>
+                        <td>@entry.Course?.Lecturer?.User?.FirstName @entry.Course?.Lecturer?.User?.LastName</td>
+                        <td>
+                            <form asp-action="Delete" asp-route-id="@entry.TimetableId" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Delete this entry?')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

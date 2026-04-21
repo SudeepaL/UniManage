@@ -1,0 +1,42 @@
+﻿@model IEnumerable<UniManage.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "My Enrollments";
+}
+
+<div class="container mt-4">
+    <h1>My Enrolled Courses</h1>
+    <hr />
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var enrollment in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5>@enrollment.Course.CourseCode - @enrollment.Course.CourseName</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Lecturer:</strong> @enrollment.Course.Lecturer.User.FirstName @enrollment.Course.Lecturer.User.LastName</p>
+                            <p><strong>Credits:</strong> @enrollment.Course.Credits</p>
+                            <p><strong>Status:</strong> <span class="badge bg-success">@enrollment.Status</span></p>
+                            <p><strong>Enrolled:</strong> @enrollment.EnrollmentDate.ToShortDateString()</p>
+                            @if (enrollment.FinalGrade.HasValue)
+                            {
+                                <p><strong>Final Grade:</strong> @enrollment.FinalGrade.Value%</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            You are not enrolled in any courses yet. <a asp-controller="Course" asp-action="Browse">Browse available courses</a>
+        </div>
+    }
+</div>

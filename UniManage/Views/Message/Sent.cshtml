@@ -1,0 +1,45 @@
+﻿@model IEnumerable<UniManage.Models.Message>
+
+@{
+    ViewData["Title"] = "Sent Messages";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Sent Messages</h1>
+        <a asp-action="Compose" class="btn btn-primary">✉️ Compose New Message</a>
+    </div>
+
+    <div class="btn-group mb-3" role="group">
+        <a asp-action="Inbox" class="btn btn-outline-primary">Inbox</a>
+        <a asp-action="Sent" class="btn btn-primary">Sent</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="list-group">
+                    @foreach (var message in Model)
+                    {
+                        <a asp-action="View" asp-route-id="@message.MessageId" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">@message.Subject</h5>
+                                <small>@message.SentDate.ToString("MMM dd, yyyy hh:mm tt")</small>
+                            </div>
+                            <p class="mb-1">To: <strong>@message.Receiver.FirstName @message.Receiver.LastName</strong></p>
+                            <small class="text-muted">@(message.Body.Length > 100 ? message.Body.Substring(0, 100) + "..." : message.Body)</small>
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <h4>No Sent Messages</h4>
+                    <p>You haven't sent any messages yet.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

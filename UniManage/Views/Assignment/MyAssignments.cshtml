@@ -1,0 +1,98 @@
+﻿@model IEnumerable<UniManage.Models.Assignment>
+
+@{
+    ViewData["Title"] = "My Assignments";
+}
+
+<div class="container mt-4">
+    <h1>📝 My Assignments</h1>
+    <p class="lead">View and submit assignments from your enrolled courses</p>
+    <hr />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var assignment in Model)
+            {
+                var studentId = ViewBag.StudentId;
+                var submission = assignment.Submissions.FirstOrDefault(s => s.StudentId == studentId);
+                var isOverdue = assignment.DueDate < DateTime.Now;
+                var hasSubmitted = submission != null;
+
+                <div class="col-md-6 mb-4">
+                    <div class="card @(hasSubmitted ? "border-success" : (isOverdue ? "border-danger" : ""))">
+                        <div class="card-header @(hasSubmitted ? "bg-success text-white" : (isOverdue ? "bg-danger text-white" : "bg-primary text-white"))">
+                            <h5 class="mb-0">@assignment.Title</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>📚 Course:</strong> @assignment.Course.CourseName</p>
+                            <p><strong>📅 Due Date:</strong> @assignment.DueDate.ToString("MMMM dd, yyyy hh:mm tt")</p>
+                            <p><strong>📊 Max Marks:</strong> @assignment.MaxMarks</p>
+
+                            @if (hasSubmitted)
+                            {
+                                <hr />
+                                <p><strong>✅ Status:</strong> <span class="badge bg-success">Submitted</span></p>
+                                <p><strong>📅 Submitted:</strong> @submission.SubmissionDate.ToString("MMM dd, yyyy hh:mm tt")</p>
+
+                                @if (submission.MarksObtained.HasValue)
+                                {
+                                    <p><strong>📊 Grade:</strong> <span class="badge bg-info">@submission.MarksObtained / @assignment.MaxMarks</span></p>
+                                }
+
+                                @if (!string.IsNullOrEmpty(submission.Feedback))
+                                {
+                                    <p><strong>💬 Feedback:</strong></p>
+                                    <p class="bg-light p-2 rounded">@submission.Feedback</p>
+                                }
+                            }
+                            else if (isOverdue)
+                            {
+                                <p class="text-danger"><strong>⏰ This assignment is overdue!</strong></p>
+                            }
+
+                            <hr />
+                            <p class="mb-0"><strong>Description:</strong></p>
+                            <p class="text-muted">@assignment.Description</p>
+                        </div>
+                        <div class="card-footer">
+                            @if (!hasSubmitted)
+                            {
+                                <a asp-action="Submit" asp-route-id="@assignment.AssignmentId" class="btn btn-primary">📤 Submit Assignment</a>
+                            }
+                            else
+                            {
+                                <span class="text-success">✅ Already Submitted</span>
+                            }
+                            <a asp-action="Details" asp-route-id="@assignment.AssignmentId" class="btn btn-sm btn-info">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <h4>📭 No Assignments Yet</h4>
+            <p>You don't have any assignments at the moment.</p>
+            <p>Assignments will appear here once your lecturers create them.</p>
+        </div>
+    }
+</div>

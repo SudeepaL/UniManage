@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-speedometer2 me-2 text-primary"></i>Student Dashboard</h2>
+        <p>Welcome back, @ViewBag.StudentName! Here's your academic overview.</p>
+    </div>
+    <div class="text-muted small">@DateTime.Now.ToString("dddd, dd MMMM yyyy")</div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Enrolled Courses</div>
+                    <div class="fs-3 fw-bold">@(ViewBag.TotalEnrollments ?? 0)</div>
+                </div>
+                <div class="stat-icon" style="background:#e0e7ff;color:#4f46e5;">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Assignments Due</div>
+                    <div class="fs-3 fw-bold text-danger">@(ViewBag.PendingAssignments ?? 0)</div>
+                </div>
+                <div class="stat-icon" style="background:#fee2e2;color:#dc2626;">
+                    <i class="bi bi-clipboard-x-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Submitted</div>
+                    <div class="fs-3 fw-bold text-success">@(ViewBag.SubmittedAssignments ?? 0)</div>
+                </div>
+                <div class="stat-icon" style="background:#dcfce7;color:#16a34a;">
+                    <i class="bi bi-clipboard-check-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Avg. Grade</div>
+                    <div class="fs-3 fw-bold">@(ViewBag.AverageGrade != null ? $"{ViewBag.AverageGrade:0.0}" : "–")</div>
+                </div>
+                <div class="stat-icon" style="background:#fef9c3;color:#ca8a04;">
+                    <i class="bi bi-star-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Quick Actions -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-lightning me-2"></i>Quick Actions</div>
+            <div class="card-body d-grid gap-2">
+                <a asp-controller="Course" asp-action="Browse" class="btn btn-primary">
+                    <i class="bi bi-search me-2"></i>Browse Courses
+                </a>
+                <a asp-controller="Assignment" asp-action="MyAssignments" class="btn btn-outline-primary">
+                    <i class="bi bi-clipboard-check me-2"></i>My Assignments
+                </a>
+                <a asp-controller="Student" asp-action="MyEnrollments" class="btn btn-outline-secondary">
+                    <i class="bi bi-journal-check me-2"></i>My Enrollments
+                </a>
+                <a asp-controller="Report" asp-action="MyPerformance" class="btn btn-outline-secondary">
+                    <i class="bi bi-graph-up me-2"></i>My Performance
+                </a>
+                <a asp-controller="Timetable" asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-calendar-week me-2"></i>My Timetable
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Assignments -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <span><i class="bi bi-clock me-2"></i>Upcoming Assignments</span>
+                <a asp-controller="Assignment" asp-action="MyAssignments" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                @if (ViewBag.UpcomingAssignments != null && ((IList<dynamic>)ViewBag.UpcomingAssignments).Count > 0)
+                {
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Course</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in (IList<dynamic>)ViewBag.UpcomingAssignments)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@item.Title</td>
+                                    <td class="text-muted small">@item.CourseName</td>
+                                    <td class="small">@((DateTime)item.DueDate).ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        @if ((bool)item.IsOverdue)
+                                        {
+                                            <span class="badge badge-late">Overdue</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-pending">Pending</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-check-circle display-6 mb-2 text-success"></i>
+                        <p>No pending assignments! 🎉</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+﻿@model IEnumerable<UniManage.Models.Course>
+
+@{
+    ViewData["Title"] = "Manage Courses";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>📚 Manage Courses</h1>
+        <a asp-action="Create" class="btn btn-primary">➕ Create New Course</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Lecturer</th>
+                        <th>Credits</th>
+                        <th>Max Students</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var course in Model)
+                        {
+                            <tr>
+                                <td>@course.CourseCode</td>
+                                <td>@course.CourseName</td>
+                                <td>@course.Lecturer?.User?.FirstName @course.Lecturer?.User?.LastName</td>
+                                <td>@course.Credits</td>
+                                <td>@course.MaxStudents</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@course.CourseId" class="btn btn-sm btn-warning">Edit</a>
+                                    <a asp-action="Details" asp-route-id="@course.CourseId" class="btn btn-sm btn-info">Details</a>
+                                    <form asp-action="Delete" asp-route-id="@course.CourseId" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No courses created yet.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

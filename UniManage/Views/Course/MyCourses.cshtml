@@ -1,0 +1,40 @@
+﻿@model IEnumerable<UniManage.Models.Course>
+
+@{
+    ViewData["Title"] = "My Courses";
+}
+
+<div class="container mt-4">
+    <h1>📖 My Teaching Courses</h1>
+    <hr />
+
+    <div class="row">
+        @if (Model.Any())
+        {
+            @foreach (var course in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h5>@course.CourseCode - @course.CourseName</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Credits:</strong> @course.Credits</p>
+                            <p><strong>Enrolled Students:</strong> @course.Enrollments.Count / @course.MaxStudents</p>
+                            <p><strong>Description:</strong> @(course.Description ?? "No description")</p>
+                            <a asp-action="Details" asp-route-id="@course.CourseId" class="btn btn-info">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No courses assigned to you yet.
+                </div>
+            </div>
+        }
+    </div>
+</div>

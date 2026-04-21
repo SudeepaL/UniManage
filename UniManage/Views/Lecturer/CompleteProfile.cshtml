@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Complete Profile";
+}
+
+<div class="container mt-4">
+    <h1>Complete Your Student Profile</h1>
+    <p class="lead">Please provide additional information to access the system</p>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form method="post">
+                <div class="form-group mb-3">
+                    <label>Student Number</label>
+                    <input type="text" name="studentNumber" class="form-control" required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Department</label>
+                    <input type="text" name="department" class="form-control" required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Year</label>
+                    <select name="year" class="form-control" required>
+                        <option value="">-- Select Year --</option>
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                        <option value="3">Year 3</option>
+                        <option value="4">Year 4</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Complete Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
